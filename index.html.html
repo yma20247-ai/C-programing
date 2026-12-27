@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مغامرة C</title>
+<meta name="claude:search" content="لعبة عربية لتعلم لغة C للمبتدئين. يجتاز اللاعب مراحل بالترتيب، ويجيب عن أسئلة حول الكود، ويجمع النقاط ولديه ثلاثة قلوب. Arabic C programming quiz game.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#14213d;--line:#cfd8e8;--blue:#1d4ed8;--code:#14213d;--codeink:#e8eefc;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f172a;--card:#17223b;--ink:#e8eefc;--line:#2c3a5c;--blue:#7ea6ff;--code:#0a1020;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f172a;--card:#17223b;--ink:#e8eefc;--line:#2c3a5c;--blue:#7ea6ff;--code:#0a1020;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+main{max-width:720px;margin:auto;padding:24px 16px}
+h1{font-size:2rem;margin:0}
+progress{width:100%;accent-color:var(--blue)}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:12px 0;padding:0 16px}
+summary{cursor:pointer;font-weight:700;padding:14px 0}
+pre{direction:ltr;text-align:left;background:var(--code);color:var(--codeink);padding:14px;border-radius:8px;overflow-x:auto;font:14px/1.6 "IBM Plex Mono",monospace}
+button{font:inherit;background:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 14px;margin:0 0 8px 8px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue)}
+a{color:var(--blue)}
+#map{display:grid;gap:10px;justify-items:center}
+#map button{width:220px;background:var(--card);border-width:2px;border-radius:40px;padding:12px;margin:0;font-weight:700}
+#map button:nth-child(odd){transform:translateX(40px)}
+#map button:nth-child(even){transform:translateX(-40px)}
+#map button:disabled{opacity:.45;cursor:default}
+#opts button{display:block;width:100%;margin:8px 0;background:var(--card)}
+#hud{display:flex;justify-content:space-between;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<h1>مغامرة C</h1>
+<div id="hud"><span id="hearts"></span><span id="score"></span></div>
+<div id="map"></div>
+<section id="play" hidden>
+<h2 id="name"></h2><p id="tip"></p><pre id="code"></pre><p><b id="q"></b></p>
+<div id="opts"></div><p id="msg" role="status"></p>
+<button id="next" hidden>التالي</button><button id="back">العودة للخريطة</button>
+</section>
+</main>
+<script>
+// [title, tip, [[code, question, right, wrong, wrong]]]
+const L=[
+["قرية الطباعة","printf تطبع النص، و \\n سطر جديد، وكل أمر ينتهي بـ ;",[
+['printf("Hi");',"ماذا يظهر؟","Hi",'"Hi"',"printf"],
+['printf("A\\nB");',"كم سطراً يظهر؟","2","1","3"],
+['printf("Go")_',"ما الناقص مكان _ ؟",";",":","."]]],
+["غابة المتغيرات","int للأعداد الصحيحة، و double للكسور.",[
+['_ price = 2.5;',"اختر النوع المناسب.","double","int","char"],
+['int x = 4;\nx = x + 3;',"ما قيمة x؟","7","4","43"],
+['int r = 7 / 2;',"ما قيمة r؟","3","3.5","4"]]],
+["جسر الشروط","if تنفذ الكود عند تحقق الشرط، وإلا ينفذ else.",[
+['if (5 > 3) printf("Y");\nelse printf("N");',"ماذا يظهر؟","Y","N","YN"],
+['if (x _ 10)',"رمز «يساوي» في الشرط؟","==","=","=>"],
+['int n = 9;\nprintf("%d", n % 2);',"ماذا يظهر؟","1","0","4"]]],
+["جبل الحلقات","for تكرر الكود ما دام الشرط صحيحاً.",[
+['for (int i = 0; i < 3; i++)\n    printf("*");',"ماذا يظهر؟","***","**","****"],
+['int s = 0;\nfor (int i = 1; i <= 3; i++)\n    s += i;',"ما قيمة s؟","6","3","10"],
+['int k = 5;\nwhile (k > 2) k--;',"ما قيمة k في النهاية؟","2","3","5"]]],
+["قلعة الدوال","الدالة كود له اسم، وقد ترجع قيمة بـ return.",[
+['int twice(int a) { return a * 2; }\n// twice(5)',"ما الناتج؟","10","7","25"],
+['_ hello(void) { printf("Hi"); }',"دالة لا ترجع قيمة. ما الناقص؟","void","int","null"],
+['void f(int a) { a = 9; }\n// int x = 1; f(x);',"ما قيمة x بعد الاستدعاء؟","1","9","0"]]]];
+let save={open:0,score:0};
+try{save=Object.assign(save,JSON.parse(localStorage.getItem("c-game")))}catch(e){}
+const $=id=>document.getElementById(id);
+let lv,n,hearts,points;
+function hud(){$("hearts").textContent=$("play").hidden?"":"❤️".repeat(hearts);$("score").textContent="النقاط: "+(save.score+($("play").hidden?0:points))}
+function map(){
+  $("play").hidden=true;$("map").hidden=false;$("map").textContent="";
+  L.forEach((l,i)=>{const b=document.createElement("button");b.textContent=l[0]+(i<save.open?" ⭐":i>save.open?" 🔒":"");b.disabled=i>save.open;b.onclick=()=>start(i);$("map").append(b)});
+  hud();
+}
+function start(i){lv=i;n=0;hearts=3;points=0;$("map").hidden=true;$("play").hidden=false;show()}
+function show(){
+  const [name,tip,qs]=L[lv],[code,q,...a]=qs[n];
+  $("name").textContent=name;$("tip").textContent=tip;$("code").textContent=code;$("q").textContent=q;
+  $("msg").textContent="";$("next").hidden=true;$("opts").textContent="";
+  const order=a.map((t,k)=>[t,k===0]).sort(()=>Math.random()-.5);
+  order.forEach(([t,ok])=>{
+    const b=document.createElement("button"),s=document.createElement("bdi");s.dir="ltr";s.textContent=t;b.append(s);
+    b.onclick=()=>{
+      if(ok){points+=10;lock();
+        if(n<2){$("msg").textContent="أحسنت! +10";$("next").hidden=false}
+        else{if(lv===save.open){save.open++;save.score+=points;try{localStorage.setItem("c-game",JSON.stringify(save))}catch(e){}}
+          points=0;$("msg").textContent=save.open===L.length&&lv===L.length-1?"مبروك، أنهيت المغامرة!":"أنهيت المرحلة! عد للخريطة."}
+      }else{hearts--;b.disabled=true;
+        if(hearts){$("msg").textContent="خطأ، حاول مرة أخرى."}
+        else{lock();points=0;$("msg").textContent="انتهت القلوب. عد للخريطة وأعد المرحلة."}}
+      hud();
+    };
+    $("opts").append(b);
+  });
+  hud();
+}
+function lock(){[...$("opts").children].forEach(b=>b.disabled=true)}
+$("next").onclick=()=>{n++;show()};
+$("back").onclick=map;
+map();
+</script>
+</body>
+</html>
