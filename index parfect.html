@@ -1,0 +1,328 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مغامرة C</title>
+<meta name="claude:search" content="لعبة عربية لتعلم لغة C من الصفر: دروس متحركة، محرر يشغل الكود، تحديات ومشاريع ونقاط XP. Arabic C learning adventure with a code editor.">
+<script src="https://cdn.jsdelivr.net/npm/JSCPP@2.0.6/dist/JSCPP.es5.min.js"></script>
+<style>
+:root{--bg:#eef2f9;--card:#fff;--ink:#14213d;--acc:#2455d6;--line:#cdd6ea;--code:#111b33;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1426;--card:#162039;--ink:#e8eefc;--acc:#5b86f0;--line:#2b3a60;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 Tahoma,sans-serif}
+main{max-width:720px;margin:auto;padding:16px}section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px;margin:4px 0 4px 6px;cursor:pointer;transition:transform .15s}
+button:active{transform:scale(.96)}button.go{background:var(--acc);color:#fff}button:disabled{opacity:.4}
+pre,textarea,.mem{direction:ltr;text-align:left;font:14px/1.7 monospace}
+pre,textarea{width:100%;background:var(--code);color:#e8eefc;border:0;border-radius:10px;padding:12px;overflow-x:auto}
+input{font:inherit;width:100%;padding:8px}pre span{display:block;white-space:pre}pre .on{background:#2455d6}
+.mem b{display:inline-block;border:2px solid var(--acc);border-radius:8px;padding:4px 12px;margin:4px;animation:pop .35s}
+@keyframes pop{from{transform:scale(.6)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.guide{display:flex;gap:10px;align-items:flex-end}.guide svg{flex:none;width:76px;animation:float 2.4s ease-in-out infinite}
+.guide p{margin:0;background:var(--bg);border:2px solid var(--acc);border-radius:16px 16px 4px 16px;padding:10px 14px;animation:pop .35s}
+.mouth{transform-origin:40px 46px;animation:talk .28s 12 alternate}.eye{transform-origin:center;transform-box:fill-box;animation:blink 3s infinite}
+.pics{display:flex;justify-content:center;gap:14px;font-size:44px;margin:14px 0}.pics span{animation:pop .5s backwards,float 2.4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}@keyframes talk{to{transform:scaleY(.25)}}@keyframes blink{94%{transform:scaleY(.1)}}
+.guide i{font-size:40px;font-style:normal;animation:swing 1s ease-in-out infinite alternate}.guide p{flex:1;min-height:5.4em}
+.mem b{min-width:80px;text-align:center}@keyframes swing{from{transform:rotate(-18deg)}to{transform:rotate(18deg) translateY(-10px)}}
+button.les{display:block;width:100%;text-align:right;padding:12px}button.ok{background:#15803d;border-color:#15803d;color:#fff}
+:root[data-theme=dark]{--bg:#0d1426;--card:#162039;--ink:#e8eefc;--acc:#5b86f0;--line:#2b3a60;color-scheme:dark}
+nav{position:sticky;top:env(safe-area-inset-top,0);z-index:2;display:flex;gap:4px;justify-content:center;background:var(--card);border-bottom:1px solid var(--line);padding:4px}
+:root{--bg:#f4f1ea;--card:#fffdf8;--ink:#17233c;--acc:#0d9488;--line:#e2dccd}
+:root[data-theme=dark]{--bg:#0b1120;--card:#141d33;--ink:#eef2ff;--acc:#14b8a6;--line:#27324f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1120;--card:#141d33;--ink:#eef2ff;--acc:#14b8a6;--line:#27324f}}
+section{border-radius:22px;box-shadow:0 8px 24px #0002;animation:rise .4s}@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+button{border-radius:14px;font-weight:700}button.go{background:linear-gradient(135deg,#0d9488,#2563eb);border:0}
+.guide svg{width:96px}.arm{transform-origin:9px 62px;animation:wave 1.6s ease-in-out infinite alternate}.arm.r{transform-origin:81px 62px;animation-direction:alternate-reverse}.lamp{animation:blink 1.2s infinite;transform-box:fill-box;transform-origin:center}
+.guide svg.party{animation:jump .5s 4}.guide svg.think{animation:tilt 1.2s ease-in-out infinite alternate}
+@keyframes wave{to{transform:rotate(22deg)}}@keyframes jump{50%{transform:translateY(-22px) rotate(8deg)}}@keyframes tilt{to{transform:rotate(-12deg)}}
+.world{border-radius:28px;padding:12px;margin:18px 0;color:#fff;background:linear-gradient(160deg,#0f766e,#134e4a);overflow:hidden}.world.w1{background:linear-gradient(160deg,#1d4ed8,#1e1b4b)}.world.w2{background:linear-gradient(160deg,#9a3412,#431407)}
+.stop{display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;padding-bottom:26px}.stop.p1{transform:translateX(-64px)}.stop.p2{transform:translateX(64px)}
+.stop:not(:last-child)::after{content:"⋮";position:absolute;bottom:0;font-size:22px;opacity:.7}
+button.node{width:68px;height:68px;border-radius:50%;margin:0;font-size:24px;background:#fbbf24;color:#422006;border:4px solid #fff;box-shadow:0 6px 0 #0005}button.node.ok{background:#22c55e;color:#fff}
+body{background:radial-gradient(circle at top,rgba(91,134,240,.18),transparent 60%),var(--bg);min-height:100vh}
+section{box-shadow:0 8px 24px rgba(10,20,60,.12)}.hero{background:linear-gradient(135deg,#1e2a78,#6d3fd1);color:#fff;text-align:center;border:0}
+button.cta{background:#f5b731;color:#14213d;border:0;font-weight:700}.world h3{margin:0}.world progress{width:80%;accent-color:#f5b731}
+.path{display:flex;flex-direction:column;align-items:center}.path button.les{width:80%;border-radius:40px;text-align:center;border-width:3px}
+.path button.les:nth-child(odd){align-self:flex-start}.path button.les:nth-child(even){align-self:flex-end}
+.ed{display:flex;direction:ltr;background:var(--code);border-radius:10px}.ed .nums{white-space:pre;color:#7c8bb5;font:14px/1.7 monospace;padding:12px 8px;text-align:right;overflow:hidden;height:auto}
+.ed textarea{margin:0;resize:none;line-height:1.7;white-space:pre}.coach{margin-top:8px}
+.wrap{position:relative;flex:1;min-width:0;direction:ltr}.wrap pre,.wrap textarea{margin:0;border:0;border-radius:0;padding:12px;font:14px/1.7 monospace;white-space:pre;tab-size:4;text-align:left;width:100%}
+.wrap pre{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:#111b33;color:#e8eefc}.wrap textarea{position:relative;display:block;background:transparent!important;color:transparent!important;caret-color:#fff}
+.wrap pre b{color:#c4a7ff}.wrap pre u{color:#86efac;text-decoration:none}.wrap pre i{color:#8b93b8;font-style:normal}.wrap pre s{color:#fbbf24;text-decoration:none}
+</style></head><body><main id="app"></main>
+<script>
+const H='#include <stdio.h>\n\nint main() {\n    ', T='\n    return 0;\n}';
+// stage: world, title, story, demo code, steps[line,memory,output], question, answer, task, tests[input,output], required, hint
+const S=[
+[0,"الأوامر بالترتيب","الحاسوب ينفذ أوامرك سطراً سطراً من الأعلى. printf تطبع النص، و \\n تبدأ سطراً جديداً.",'printf("A\\n");\nprintf("B");',[[0,{},"A"],[1,{},"A\nB"]],"أي حرف يُطبع أولاً؟","A","اطبع Ready في سطر، ثم Go في سطر تحته.",[["","Ready\nGo"]],"printf","كم أمر طباعة تحتاج؟ وما الذي ينقل إلى سطر جديد؟"],
+[0,"المتغيرات: صناديق الذاكرة","المتغير صندوق له اسم ونوع. int يحفظ عدداً صحيحاً، و %d تطبعه.",'int x = 3;\nx = x + 2;\nprintf("%d", x);',[[0,{x:3},""],[1,{x:5},""],[2,{x:5},"5"]],"بعد x = x * 2 وقيمة x هي 5، كم تصبح؟","10","أنشئ a بقيمة 8 و b بقيمة 4، ثم اطبع حاصل ضربهما باستخدامهما.",[["","32"]],"*","فكر: صندوقان، ثم عملية، ثم طباعة بـ %d."],
+[0,"الإدخال","scanf تقرأ قيمة من المستخدم وتضعها في الصندوق. علامة & تعني عنوان الصندوق.",'int n;\nscanf("%d", &n);\nprintf("%d", n + 1);',[[0,{n:"?"},""],[1,{n:6},""],[2,{n:6},"7"]],"إذا أدخل المستخدم 9، ماذا يُطبع؟","10","اقرأ عدداً واطبع ضعفه.",[["4","8"],["11","22"]],"scanf","البرنامج يجب أن يعمل لأي عدد. ما خطواتك: قراءة، ثم ماذا؟"],
+[1,"القرارات","if تختار طريقاً حسب شرط. % يعطي باقي القسمة.",'int n = 7;\nif (n % 2 == 0)\n  printf("even");\nelse\n  printf("odd");',[[0,{n:7},""],[1,{n:7},""],[4,{n:7},"odd"]],"ما باقي 9 % 2 ؟","1","اقرأ عدداً واطبع even إن كان زوجياً، وإلا odd.",[["4","even"],["9","odd"]],"if","متى يكون العدد زوجياً؟ عبّر عن ذلك بالباقي."],
+[1,"الحلقات","for تكرر العمل: بداية، ثم شرط، ثم تغيير.",'int s = 0;\nfor (int i = 1; i <= 2; i++)\n  s = s + i;\nprintf("%d", s);',[[0,{s:0},""],[1,{s:0,i:1},""],[2,{s:1,i:1},""],[1,{s:1,i:2},""],[2,{s:3,i:2},""],[3,{s:3},"3"]],"لو كان الشرط i <= 3، كم تصبح s؟","6","اقرأ n واطبع مجموع الأعداد من 1 إلى n.",[["4","10"],["10","55"]],"for","جرب يدوياً على n = 4: ماذا يتذكر البرنامج بين كل تكرار وآخر؟"]];
+const F=[ // world final test and project
+["اختبار العالم الأول",'اقرأ عددين واطبع مجموعهما.',[["2 3","5"],["10 7","17"]],"scanf","كم صندوقاً تحتاج؟"],
+["اختبار العالم الثاني",'اقرأ n واطبع عدد الأعداد الزوجية من 1 إلى n.',[["6","3"],["11","5"]],"for","ادمج التكرار مع القرار، واحتفظ بعدّاد."]];
+const P=[
+["مشروع: فاتورة المتجر",'اقرأ السعر ثم الكمية. اطبع الإجمالي، وإذا بلغ 100 أو أكثر اخصم 10.',[["20 3","60"],["50 4","190"]],"if","احسب الإجمالي أولاً، ثم قرر."]];
+const all=[];[0,1].forEach(w=>{S.forEach(s=>{if(s[0]===w)all.push({w,title:s[1],story:s[2],demo:s[3],steps:s[4],q:s[5],ans:s[6],task:s[7],tests:s[8],need:s[9],hint:s[10]})});
+[F[w],...(w?P:[])].forEach(f=>all.push({w,title:f[0],task:f[1],tests:f[2],need:f[3],hint:f[4],final:1}))});
+const SOL=["printf(\"Ready\\nGo\");", "int a = 8, b = 4;\n    printf(\"%d\", a * b);", "int n;\n    scanf(\"%d\", &n);\n    printf(\"%d\", n * 2);", "int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"%d\", a + b);", "int n;\n    scanf(\"%d\", &n);\n    if (n % 2 == 0) printf(\"even\");\n    else printf(\"odd\");", "int n, s = 0;\n    scanf(\"%d\", &n);\n    for (int i = 1; i <= n; i++) s = s + i;\n    printf(\"%d\", s);", "int n, c = 0;\n    scanf(\"%d\", &n);\n    for (int i = 1; i <= n; i++)\n        if (i % 2 == 0) c++;\n    printf(\"%d\", c);", "int p, q, t;\n    scanf(\"%d %d\", &p, &q);\n    t = p * q;\n    if (t >= 100) t = t - 10;\n    printf(\"%d\", t);"];
+let D={done:[],xp:0,code:{},weak:[],last:0};
+try{Object.assign(D,JSON.parse(localStorage.getItem("cadv2")))}catch(e){}
+const save=()=>{try{localStorage.setItem("cadv2",JSON.stringify(D))}catch(e){}};
+const app=document.getElementById("app"),el=(t,x,p=app)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;p.append(e);return e};
+const btn=(x,f,p,c)=>{const b=el("button",x,p);b.onclick=f;if(c)b.className=c;return b};
+let BOT='<svg viewBox="0 0 80 90" aria-hidden="true"><path d="M40 4v12" stroke="#5b86f0" stroke-width="3"/><circle cx="40" cy="5" r="4" fill="#f5b731"/><rect x="12" y="16" width="56" height="42" rx="14" fill="#2455d6"/><circle class="eye" cx="29" cy="32" r="6" fill="#fff"/><circle class="eye" cx="51" cy="32" r="6" fill="#fff"/><rect class="mouth" x="31" y="43" width="18" height="7" rx="3" fill="#fff"/><rect x="22" y="61" width="36" height="25" rx="9" fill="#5b86f0"/></svg>';
+function guide(p,text,pics){const g=el("div",null,p);g.className="guide";g.innerHTML=BOT;el("p",text,g);
+  if(pics){const r=el("div",null,p);r.className="pics";r.setAttribute("aria-hidden","true");pics.split(" ").forEach((x,i)=>el("span",x,r).style.animationDelay=i*.2+"s")}}
+const PICS=["🤖 📝 🍵","💻 ➕ ℹ️","🔢 ➡️ 📏","⌨️ 🧠 🖥️","⌨️ 💾 🖨️","📥 ⚙️ 📤","📏 ❌ 📐","🔍 📝 💻 ✅","✏️ ✖️ 🧾"];
+const SPICS=["📜 ➡️ 🖥️","📦 🔢","⌨️ ➡️ 📦","🔀 ✅ ❌","🔁 ➕"];
+function reveal(p,text){if(p.querySelector(".ans"))return;const b=btn("أظهر الإجابة الصحيحة",()=>{const a=el("pre",text,p);a.className="ans";a.dir="auto";b.disabled=true},p,"ans-btn");if(p.querySelector(".ans-btn[data-x]"))b.remove();else b.dataset.x=1}
+// الدرس 1: كيف تكتب خوارزمية. كل لقطة: [السطر المضيء, الصناديق, الشاشة, كلام الروبوت, أداته]
+const L1=[
+["هيكل الخوارزمية",["Algorithm area;","Var L, W, A : integer;","Begin","   ...","end."],[
+[0,{},"","الرأس: كلمة Algorithm ثم اسم يصف العمل.","🏷️"],
+[1,{},"","التصريح: كل ما ستستعمله تعلنه هنا.","📦"],
+[2,{},"","Begin تفتح جسم الخوارزمية.","🚪"],
+[3,{},"","هنا تكتب التعليمات بالترتيب.","⚙️"],
+[4,{},"","end. تنهيها.","🏁"]]],
+["التصريح: Const و Var",["const pi = 3.14;","var age : integer;","var price : real;","var c : char;","var ok : boolean;"],[
+[0,{pi:3.14},"","الثابت const لا تتغير قيمته.","🔒"],
+[1,{age:"?"},"","integer لعدد صحيح. المتغير صندوق قيمته تتغير.","📦"],
+[2,{price:"?"},"","real لعدد بفاصلة.","⚖️"],
+[3,{c:"?"},"","char لرمز واحد مثل 'A'.","🔤"],
+[4,{ok:"?"},"","boolean قيمته TRUE أو FALSE.","💡"]]],
+["الإدخال: read",["var L : integer;","write(\"Enter L: \");","read(L);"],[
+[0,{L:"?"},"","أولاً أحجز الصندوق L.","📦"],
+[1,{L:"?"},"Enter L: ","أخبر المستخدم بما أنتظره.","📢"],
+[2,{L:6},"Enter L: 6","read تضع ما كتبه المستخدم داخل L.","⌨️"]]],
+["الإسناد ←",["x ← 7;","y ← x;","x ← x + 1;"],[
+[0,{x:7},"","x يستقبل القيمة 7.","📥"],
+[1,{x:7,y:7},"","y يأخذ نسخة من x، و x لا يتغير.","🪞"],
+[2,{x:8,y:7},"","أحسب اليمين أولاً ثم أخزنه. القيمة القديمة تضيع.","🔄"]]],
+["العمليات",["a ← 7 * 2;","q ← 31 DIV 10;","r ← 31 MOD 10;","m ← 2 + 3 * 4;"],[
+[0,{a:14},"","+ و - و * و / للحساب.","✖️"],
+[1,{a:14,q:3},"","DIV تعطي حاصل القسمة الصحيح.","➗"],
+[2,{q:3,r:1},"","MOD تعطي الباقي.","🍰"],
+[3,{m:14},"","الضرب قبل الجمع، والأقواس قبل الجميع.","🥇"]]],
+["خوارزمية كاملة",["Algorithm area;","var L, W, A : integer;","Begin","  read(L, W);","  A ← L * W;","  write(\"Area = \", A);","end."],[
+[0,{},"","فكر أولاً: ما المعطيات؟ الطول والعرض. وما المطلوب؟ المساحة.","🧠"],
+[1,{L:"?",W:"?",A:"?"},"","صندوق لكل معطى ولكل نتيجة.","📦"],
+[3,{L:6,W:4,A:"?"},"","أدخل المعطيات.","⌨️"],
+[4,{L:6,W:4,A:24},"","عالجها.","⚙️"],
+[5,{L:6,W:4,A:24},"Area = 24","ثم أعرض النتيجة.","📺"]]],
+["الخوارزمية بلغة C",["#include <stdio.h>","int main() {","  int L, W, A;","  scanf(\"%d %d\", &L, &W);","  A = L * W;","  printf(\"Area = %d\", A);","  return 0;","}"],[
+[1,{},"","Begin تصبح { داخل الدالة main.","🚪"],
+[2,{L:"?",W:"?",A:"?"},"","var … integer تصبح int.","📦"],
+[3,{L:6,W:4,A:"?"},"","read تصبح scanf.","⌨️"],
+[4,{L:6,W:4,A:24},"","← تصبح =","🔄"],
+[5,{L:6,W:4,A:24},"Area = 24","write تصبح printf.","📺"]]]];
+// الدرس 2: المتغيرات والإدخال والإخراج بلغة C
+const L2=[
+["هيكل برنامج C",["#include <stdio.h>","int main() {","  printf(\"Hello\\n\");","  return 0;","}"],[
+[0,{},"","هذا السطر يجلب أدوات printf و scanf.","🧰"],[1,{},"","main هي نقطة البداية، و { تفتح جسمها.","🚪"],
+[2,{},"Hello","كل تعليمة تنتهي بـ ; و \\n تعني سطراً جديداً.","📢"],[3,{},"Hello","return 0 تعني: انتهيت بنجاح.","🏁"],[4,{},"Hello","كل { تحتاج }.","🔒"]]],
+["أنواع المتغيرات",["int age = 20;","float price = 9.5;","char grade = 'A';","age = 21;"],[
+[0,{age:20},"","int لعدد صحيح: النوع ثم الاسم ثم القيمة.","📦"],[1,{age:20,price:9.5},"","float لعدد بفاصلة، وتكتب بنقطة.","⚖️"],
+[2,{age:20,price:9.5,grade:"'A'"},"","char لحرف واحد بين ' '.","🔤"],[3,{age:21,price:9.5,grade:"'A'"},"","النوع يكتب مرة واحدة، ثم تغير القيمة متى شئت.","🔄"]]],
+["الإخراج: printf",["int n = 7;","float x = 2.5;","printf(\"n = %d\\n\", n);","printf(\"x = %.2f\", x);"],[
+[0,{n:7},"","صندوق صحيح.","📦"],[1,{n:7,x:2.5},"","وصندوق عشري.","📦"],
+[2,{n:7,x:2.5},"n = 7","%d مكان تُملأ فيه قيمة int.","🖨️"],[3,{n:7,x:2.5},"n = 7\nx = 2.50","%f للعشري، و .2 تعني رقمين بعد الفاصلة. و %c للحرف.","🎯"]]],
+["الإدخال: scanf",["int age;","float h;","scanf(\"%d\", &age);","scanf(\"%f\", &h);"],[
+[0,{age:"?"},"","احجز الصندوق قبل القراءة.","📦"],[1,{age:"?",h:"?"},"","صندوق لكل قيمة.","📦"],
+[2,{age:19,h:"?"},"19","& تعني عنوان الصندوق، ليعرف scanf أين يضع القيمة.","📍"],[3,{age:19,h:1.75},"19 1.75","للـ float استعمل %f.","⌨️"]]]];
+const EX=[ // [المهمة, الاختبارات, ما يجب استعماله, الحل]
+["اقرأ عمراً (int) واطبع هكذا: Age: 19",[["19","Age: 19"],["30","Age: 30"]],"scanf","int age;\n    scanf(\"%d\", &age);\n    printf(\"Age: %d\", age);"],
+["اقرأ طول وعرض مستطيل (float) واطبع المساحة برقمين بعد الفاصلة.",[["2.5 4","10.00"],["3 1.5","4.50"]],"float","float a, b;\n    scanf(\"%f %f\", &a, &b);\n    printf(\"%.2f\", a * b);"],
+["أنشئ متغير char قيمته 'C' واطبع: I love C",[["","I love C"]],"char","char c = 'C';\n    printf(\"I love %c\", c);"]];
+// المصفوفات (الفصل V من المقرر)
+const L3=[
+["لماذا المصفوفة؟",["var a, b, c, d, e : real;","var Not : ARRAY[5] OF real;","float Not[5];"],[
+[0,{a:12,b:8.5,c:15,d:11,e:7},"","خمس علامات بخمسة أسماء، فكيف بمئة طالب؟","😵"],
+[1,{"[0]":12,"[1]":8.5,"[2]":15,"[3]":11,"[4]":7},"","المصفوفة: اسم واحد وخانات متجاورة من نفس النوع.","🗄️"],
+[2,{"[0]":12,"[1]":8.5,"[2]":15,"[3]":11,"[4]":7},"","وفي C: النوع ثم الاسم ثم الحجم. الحجم ثابت لا يتغير.","📏"]]],
+["الفهرس Index",["int t[4] = {5, 9, 2, 7};","printf(\"%d\", t[0]);","t[2] = 40;"],[
+[0,{"t[0]":5,"t[1]":9,"t[2]":2,"t[3]":7},"","العد يبدأ من 0، وآخر خانة هي الحجم ناقص 1.","🔢"],
+[1,{"t[0]":5,"t[1]":9,"t[2]":2,"t[3]":7},"5","t[0] هي الخانة الأولى.","👉"],
+[2,{"t[0]":5,"t[1]":9,"t[2]":40,"t[3]":7},"5","نغير خانة واحدة، ولا تقترب من t[4] فهي خارج المصفوفة.","✏️"]]],
+["القراءة بالحلقة",["int t[3];","for (int i = 0; i < 3; i++)","  scanf(\"%d\", &t[i]);"],[
+[0,{"t[0]":"?","t[1]":"?","t[2]":"?"},"","ثلاث خانات فارغة.","📦"],
+[1,{i:0,"t[0]":"?","t[1]":"?","t[2]":"?"},"","الحلقة تغير i من 0 إلى 2. فهي تكرر العمل.","🔁"],
+[2,{i:0,"t[0]":4,"t[1]":"?","t[2]":"?"},"4","i = 0 فنملأ t[0].","⌨️"],
+[2,{i:1,"t[0]":4,"t[1]":8,"t[2]":"?"},"4 8","i = 1 فنملأ t[1].","⌨️"],
+[2,{i:2,"t[0]":4,"t[1]":8,"t[2]":6},"4 8 6","i = 2 فنملأ t[2].","✅"]]],
+["المجموع",["int s = 0;","for (int i = 0; i < 3; i++)","  s = s + t[i];","printf(\"%d\", s);"],[
+[0,{s:0,"t[0]":4,"t[1]":8,"t[2]":6},"","نبدأ المجموع من 0.","🧺"],
+[2,{i:0,s:4,"t[0]":4,"t[1]":8,"t[2]":6},"","نضيف الخانة الأولى.","➕"],
+[2,{i:1,s:12,"t[0]":4,"t[1]":8,"t[2]":6},"","ثم الثانية.","➕"],
+[2,{i:2,s:18,"t[0]":4,"t[1]":8,"t[2]":6},"","ثم الثالثة.","➕"],
+[3,{s:18},"18","انتهت الحلقة، فنطبع.","📺"]]]];
+const EX3=[
+["اقرأ 4 أعداد في مصفوفة، ثم اطبعها بالعكس مفصولة بفراغ.",[["1 2 3 4","4 3 2 1"],["9 0 5 7","7 5 0 9"]],"[","int t[4];\n    for (int i = 0; i < 4; i++) scanf(\"%d\", &t[i]);\n    for (int i = 3; i >= 0; i--) printf(\"%d \", t[i]);"],
+["اقرأ 5 أعداد في مصفوفة واطبع مجموعها.",[["1 2 3 4 5","15"],["10 0 -2 7 5","20"]],"[","int t[5], s = 0;\n    for (int i = 0; i < 5; i++) {\n        scanf(\"%d\", &t[i]);\n        s = s + t[i];\n    }\n    printf(\"%d\", s);"],
+["اقرأ 5 أعداد في مصفوفة واطبع أكبرها.",[["3 9 2 8 1","9"],["-5 -2 -9 -4 -7","-2"]],"[","int t[5];\n    for (int i = 0; i < 5; i++) scanf(\"%d\", &t[i]);\n    int m = t[0];\n    for (int i = 1; i < 5; i++)\n        if (t[i] > m) m = t[i];\n    printf(\"%d\", m);"]];
+// المفسر لا يدعم &t[i] داخل scanf، فنقرأ في متغير مؤقت ثم ننسخه
+const fix=c=>c.replace(/scanf\s*\(\s*"([^"]*)"\s*,([^;]*)\)\s*;/g,(all,f,args)=>{
+  if(!args.includes("["))return all;
+  const types=(f.match(/%l?[dfc]/g)||[]).map(x=>x.endsWith("d")?"int":x.endsWith("c")?"char":"float"),a=args.split(/,(?![^\[]*\])/).map(x=>x.trim().replace(/^&/,""));
+  if(types.length!==a.length)return all;
+  return "{"+a.map((_,i)=>types[i]+" _x"+i+"; ").join("")+`scanf("${f}", ${a.map((_,i)=>"&_x"+i).join(", ")}); `+a.map((v,i)=>v+" = _x"+i+"; ").join("")+"}"});
+// بقية الدروس: [السطر, الصناديق, الشاشة, الشرح, الأداة]
+const sc=(t,code,...f)=>[t,code.split("\n"),f];
+const M3=[sc("الحساب",'int q = 7 / 2;\nint r = 7 % 2;\nint m = 2 + 3 * 4;',[0,{q:3},"","قسمة عددين صحيحين تحذف الكسر.","➗"],[1,{q:3,r:1},"","% تعطي الباقي.","🍰"],[2,{m:14},"","الضرب قبل الجمع، والأقواس قبل الجميع.","🥇"]),
+sc("الاختصارات والمقارنة",'int c = 9;\nc += 7;\nc++;\nint ok = c > 10 && c != 20;',[0,{c:9},"","صندوق قيمته 9.","📦"],[1,{c:16},"","c += 7 تعني c = c + 7.","➕"],[2,{c:17},"","c++ تزيد واحداً.","⏫"],[3,{c:17,ok:1},"","&& تعني «و»، || تعني «أو». الصحيح 1 والخطأ 0.","⚖️"])];
+const M4=[sc("if و else",'int n = 7;\nif (n % 2 == 0)\n  printf("even");\nelse\n  printf("odd");',[0,{n:7},"","لدينا عدد.","📦"],[1,{n:7},"","هل الباقي يساوي 0؟ لا.","🤔"],[4,{n:7},"odd","فننفذ else. و == للمقارنة أما = فللإسناد.","🔀"]),
+sc("switch",'switch (day) {\n  case 1: printf("Sun"); break;\n  case 2: printf("Mon"); break;\n  default: printf("?");\n}',[0,{day:2},"","switch تختار حسب قيمة واحدة.","🎛️"],[2,{day:2},"Mon","تقفز إلى case المطابقة، و break تخرج.","🎯"])];
+const M5=[sc("for",'int s = 0;\nfor (int i = 1; i <= 3; i++)\n  s += i;',[0,{s:0},"","نبدأ من 0.","🧺"],[2,{i:1,s:1},"","البداية i = 1.","🔁"],[2,{i:2,s:3},"","الشرط صحيح، فنكرر.","🔁"],[2,{i:3,s:6},"","ثم يصير i = 4 فتتوقف.","🛑"]),
+sc("while و do while",'int x = 3;\nwhile (x > 0)\n  x--;\ndo { x++; } while (x < 2);',[0,{x:3},"","قيمة البداية.","📦"],[1,{x:3},"","while تفحص الشرط قبل كل دورة.","🔍"],[2,{x:0},"","حتى يصير الشرط خطأ.","⏬"],[3,{x:2},"","do while تنفذ مرة على الأقل ثم تفحص.","🔂"])];
+const M7=[sc("النصوص Strings",'char name[5] = "Ali";\nprintf("%s", name);\nprintf("%c", name[0]);',[0,{"[0]":"A","[1]":"l","[2]":"i","[3]":"\\0"},"","النص مصفوفة char تنتهي بـ \\0.","🔤"],[1,{},"Ali","%s تطبع النص كله.","📢"],[2,{},"AliA","و %c حرفاً واحداً.","👉"])];
+const M8=[sc("struct",'struct Student {\n  char name[20];\n  float average;\n};\nstruct Student s;\ns.average = 14.5;',[0,{},"","struct نوع جديد تصنعه أنت.","🏗️"],[1,{},"","يجمع أنواعاً مختلفة تخص شيئاً واحداً.","🧩"],[4,{name:"?",average:"?"},"","s متغير من هذا النوع.","🧑‍🎓"],[5,{name:"?",average:14.5},"","نصل إلى الحقل بالنقطة.","📍"])];
+const M9=[sc("الدوال والإجراءات",'int square(int x) {\n  return x * x;\n}\nvoid hello() { printf("Hi "); }\n// main: hello(); r = square(4);',[3,{},"Hi ","void إجراء: ينفذ ولا يرجع قيمة.","📢"],[0,{x:4},"Hi ","دالة تستقبل نسخة في x. و x محلي لا يُرى خارجها.","📥"],[1,{x:4,r:16},"Hi ","return ترجع النتيجة.","📤"])];
+const M10=[sc("by value و by address",'void addV(int a) { a++; }\nvoid addA(int *a) { (*a)++; }\n// int x = 5;\naddV(x);\naddA(&x);',[2,{x:5},"","x يساوي 5.","📦"],[3,{x:5},"","by value: الدالة تعدل نسخة، فلا يتغير x.","🪞"],[4,{x:6},"","by address: نرسل العنوان &x، فيتغير الأصل.","📍"])];
+const M11=[sc("recursion",'int fact(int n) {\n  if (n == 0) return 1;\n  return n * fact(n - 1);\n}',[2,{n:3},"","fact(3) تنادي نفسها: 3 × fact(2).","🪆"],[2,{n:2},"","2 × fact(1)","🪆"],[2,{n:1},"","1 × fact(0)","🪆"],[1,{n:0},"","حالة التوقف: ترجع 1. بدونها لا تنتهي.","🛑"],[2,{result:6},"","ثم ترجع النتائج: 1، 2، 6.","✅"])];
+const rd='int n;\n    scanf("%d", &n);\n    ';
+const X=(task,tests,need,sol)=>[[task,tests,need,sol]];
+const E3=X("اقرأ عدداً من ثلاث خانات واطبع مجموع أرقامه.",[["123","6"],["905","14"]],"%",rd+'printf("%d", n / 100 + (n / 10) % 10 + n % 10);');
+const E4=X("اقرأ عدداً واطبع positive أو negative أو zero.",[["5","positive"],["-3","negative"],["0","zero"]],"if",rd+'if (n > 0) printf("positive");\n    else if (n < 0) printf("negative");\n    else printf("zero");');
+const E5=X("اقرأ n واطبع مضروبه باستعمال حلقة.",[["4","24"],["6","720"]],"for",rd+'int f = 1;\n    for (int i = 2; i <= n; i++) f *= i;\n    printf("%d", f);');
+const E7=X("عرّف النص \"code\" واطبعه معكوساً.",[["","edoc"]],"[",'char w[5] = "code";\n    for (int i = 3; i >= 0; i--) printf("%c", w[i]);');
+// للدوال يُكتب البرنامج كاملاً
+const full=(f,m)=>"#include <stdio.h>\n\n"+f+"\n\nint main() {\n    "+m+"\n    return 0;\n}";
+const E9=X("اكتب دالة max ترجع الأكبر، واقرأ عددين واطبع أكبرهما.",[["3 9","9"],["8 2","8"]],"max",full("int max(int a, int b) {\n    if (a > b) return a;\n    return b;\n}",'int x, y;\n    scanf("%d %d", &x, &y);\n    printf("%d", max(x, y));'));
+const E10=X("اكتب إجراء swap يبدل قيمتين بالعنوان، ثم اقرأ عددين واطبعهما بعد التبديل.",[["2 5","5 2"],["7 1","1 7"]],"*",full("void swap(int *a, int *b) {\n    int t = *a;\n    *a = *b;\n    *b = t;\n}",'int x, y;\n    scanf("%d %d", &x, &y);\n    swap(&x, &y);\n    printf("%d %d", x, y);'));
+const E11=X("اكتب دالة recursion تحسب مجموع الأعداد من 1 إلى n.",[["4","10"],["10","55"]],"sum",full("int sum(int n) {\n    if (n == 0) return 0;\n    return n + sum(n - 1);\n}",rd+'printf("%d", sum(n));'));
+const LES=[["الخوارزمية",L1,[]],["أساسيات C: المتغيرات والإدخال والإخراج",L2,EX],["المعاملات Operators",M3,E3],["الشروط",M4,E4],["الحلقات",M5,E5],["المصفوفات Arrays",L3,EX3],["النصوص Strings",M7,E7],["الأنواع المخصصة struct",M8,[]],["الدوال والإجراءات",M9,E9],["تمرير المعاملات",M10,E10],["الاستدعاء الذاتي recursion",M11,E11]];
+D.ok=D.ok||{};if(D.l1done)D.ok[0]=1;if((D.p||0)>=3)D.ok[1]=1;if((D.q||0)>=3)D.ok[5]=1;
+let timer;
+const done=u=>{if(!D.ok[u]){D.ok[u]=1;D.xp+=60}save()};
+function home(){}
+// تلميحات متدرجة: لا يظهر الحل إلا بعد المحاولة الثالثة
+const HINT={"%":"فكر في / و % لفصل الأرقام واحداً واحداً.","if":"كم حالة ممكنة؟ لكل حالة شرط.","for":"ما الذي يتغير في كل دورة؟ وما الذي تحتفظ به؟","[":"تعامل مع العناصر بالفهرس داخل حلقة، والعد يبدأ من 0.","scanf":"أولاً احجز المتغير، ثم اقرأه بـ & ثم اطبع.","float":"استعمل %f للقراءة و %.2f للطباعة.","char":"الحرف بين ' ' ويطبع بـ %c.","max":"الدالة تستقبل عددين وتستعمل return.","*":"الدالة تحتاج العنوان: int *a في التعريف و &x عند الاستدعاء.","sum":"ما حالة التوقف؟ ثم n زائد نتيجة n - 1."};
+function coach(s,need,answer,bad){
+  s.dataset.f=1+Number(s.dataset.f||0);const f=Number(s.dataset.f);
+  let c=s.querySelector(".coach");if(!c){c=el("div",null,s);c.className="coach"}c.textContent="";
+  const why=/المترجم/.test(bad)?"الكود لم يُقرأ: راجع السطر المذكور بحثاً عن ; أو قوس ناقص.":/المدخل/.test(bad)?"الكود يعمل لكن النتيجة مختلفة. قارن المتوقع بما طبعته حرفاً حرفاً.":"النتيجة صحيحة، لكن استعمل المفهوم المطلوب.";
+  guide(c,f===1?"🤔 لا بأس! "+why:"💡 تلميح: "+(HINT[need]||why));
+  if(f>=3)reveal(c,answer);
+}
+const EASY=["الخوارزمية مثل وصفة طبخ: مقادير، ثم خطوات بالترتيب.","المتغير علبة عليها اسم. scanf تضع فيها و printf تعرض ما فيها.","المعاملات أزرار الآلة الحاسبة، و % هو ما يبقى بعد التوزيع.","if مفترق طريق: تمشي في طريق واحد حسب الشرط.","الحلقة: كرر هذا ما دام الشرط صحيحاً.","المصفوفة صف خزائن مرقمة تبدأ من 0.","النص صف حروف وآخره علامة نهاية.","struct بطاقة تعريف فيها عدة خانات.","الدالة آلة: تعطيها شيئاً فترجع نتيجة.","by value تعطي صورة من الورقة، و by address تعطي مكان الورقة الأصلية.","دمية داخلها دمية أصغر، حتى أصغر واحدة."];
+function editor(t){
+  const n=document.createElement("div"),box=document.createElement("div");box.className="ed";n.className="nums";t.before(box);box.append(n,t);t.wrap="off";
+  const num=()=>n.textContent=t.value.split("\n").map((x,i)=>i+1).join("\n");num();
+  t.addEventListener("input",num);t.addEventListener("scroll",()=>n.scrollTop=t.scrollTop);
+  t.addEventListener("keydown",e=>{const close={"(":")","[":"]","{":"}"}[e.key];if(!close)return;e.preventDefault();const a=t.selectionStart;t.setRangeText(e.key+close,a,t.selectionEnd);t.setSelectionRange(a+1,a+1);t.dispatchEvent(new Event("input"))});
+}
+function lesson(k,u){
+  clearInterval(timer);app.textContent="";scrollTo(0,0);btn("الخريطة",home);
+  const[,LS,E]=LES[u],[title,lines,frames]=LS[k];el("h2",`${title} (${k+1}/${LS.length})`);
+  const s=el("section"),g=el("div",null,s);g.className="guide";g.innerHTML=BOT;const say=el("p","",g),tool=el("i",null,g);
+  const pre=el("pre",null,s),rows=lines.map(t=>el("span",t,pre)),mem=el("div",null,s),out=el("pre",null,s);mem.className="mem";
+  let n=0,old={},play;
+  const show=()=>{const[line,m,o,t,icon]=frames[n];rows.forEach((r,j)=>r.className=j===line?"on":"");say.textContent=t;tool.textContent=icon;
+    g.querySelector("svg").style.filter=`hue-rotate(${n*45}deg)`;mem.textContent="";
+    for(const v in m){const x=el("b",v+" = "+m[v],mem);if(old[v]===m[v])x.style.animation="none"}old=m;out.textContent="الشاشة: "+o};
+  const step=()=>{n=(n+1)%frames.length;show()},stop=()=>{clearInterval(timer);timer=0;play.textContent="▶ شغّل"},
+    run=()=>{play.textContent="⏸ إيقاف";timer=setInterval(()=>pre.isConnected?step():clearInterval(timer),2800)};
+  if(EASY[u])btn("🔁 اشرح أبسط",()=>say.textContent=EASY[u],s);play=btn("",()=>timer?stop():run(),s);btn("خطوة ⏭",()=>{stop();step()},s);show();run();
+  if(k)btn("السابق",()=>lesson(k-1,u),s);
+  if(k<LS.length-1)btn("التالي",()=>lesson(k+1,u),s,"go");
+  else if(E.length)btn("طبّق: اكتب الكود",()=>practice(0,u),s,"go");
+  else btn("أنهيت الدرس",()=>{done(u);home()},s,"go");
+}
+function practice(n,u){
+  clearInterval(timer);app.textContent="";scrollTo(0,0);btn("الخريطة",home);btn("الشرح",()=>lesson(0,u));
+  const E=LES[u][2],[task,tests,need,sol]=E[n],key=`x${u}-${n}`,whole=sol.startsWith("#include"),answer=whole?sol:H+sol+T;
+  el("h2",`طبّق (${n+1}/${E.length})`);const s=el("section");guide(s,task);
+  const t=el("textarea",null,s);t.rows=14;t.spellcheck=false;t.setAttribute("autocapitalize","off");t.setAttribute("autocorrect","off");
+  t.value=D.code[key]||(whole?full("// اكتب دالتك هنا",""):H+T);t.oninput=()=>{D.code[key]=t.value;save()};
+  editor(t);const res=el("pre",null,s);res.dir="auto";
+  btn("▶ شغّل وتحقق",()=>{
+    let bad="";
+    try{for(const[input,want]of tests){let o="";JSCPP.run(fix(t.value),input,{stdio:{write:x=>o+=x},maxTimeout:2000});
+      if(o.trim()!==want){bad=`المدخل: ${input||"لا يوجد"}\nالمتوقع: ${want}\nما طبعه برنامجك: ${o||"(لا شيء)"}`;break}}
+      if(!bad&&!t.value.includes(need))bad="استعمل "+need+" في الحل."}
+    catch(e){bad="المترجم لم يفهم الكود. تحقق من ; والأقواس وعلامات التنصيص المستقيمة.\n"+(e.message||e)}
+    if(bad){res.textContent=bad;return coach(s,need,answer,bad)}
+    res.textContent="✅ أحسنت.";s.querySelector(".coach")?.remove();guide(s,"🎉 رائع! حللتها بنفسك.");const last=n+1===E.length;if(last)done(u);
+    if(!s.querySelector(".nx"))btn(last?"إلى الخريطة":"التمرين التالي",()=>last?home():practice(n+1,u),s,"go nx");
+  },s,"go");
+}
+// المرحلة 1: تنقل موحد، وضع ليلي/نهاري محفوظ، مختبر، إنجازات
+const nav=document.createElement("nav");app.before(nav);
+const theme=v=>{if(v)document.documentElement.dataset.theme=v};
+const go=f=>()=>{clearInterval(timer);f();scrollTo(0,0)};
+btn("الرئيسية",go(()=>home()),nav);btn("المختبر",go(lab),nav);btn("إنجازاتي",go(awards),nav);
+btn("🌓",()=>{const dark=D.theme?D.theme==="dark":!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);D.theme=dark?"light":"dark";theme(D.theme);save()},nav).setAttribute("aria-label","تبديل الوضع الليلي");
+theme(D.theme);
+const HELLO=H+'int n;\n    scanf("%d", &n);\n    printf("Double: %d", n * 2);'+T;
+function lab(){
+  app.textContent="";el("h1","مختبر البرمجة");const s=el("section");
+  const t=el("textarea",null,s);t.rows=14;t.spellcheck=false;t.setAttribute("autocapitalize","off");t.setAttribute("autocorrect","off");t.setAttribute("aria-label","الكود");
+  t.value=D.code.lab||HELLO;t.oninput=()=>{D.code.lab=t.value;save()};
+  editor(t);el("p","المدخلات التي سيقرؤها scanf:",s);const inp=el("input",null,s);inp.dir="ltr";inp.value="21";
+  const out=el("pre",null,s);out.dir="auto";
+  btn("▶ تشغيل",()=>{let o="";try{JSCPP.run(fix(t.value),inp.value,{stdio:{write:x=>o+=x},maxTimeout:2000});out.textContent=o||"(لا توجد مخرجات)"}
+    catch(e){const m=String(e.message||e),line=m.match(/^(\d+):/)||m.match(/line (\d+)/);out.textContent=o+"\nخطأ"+(line?" في السطر "+line[1]:"")+": تحقق من ; والأقواس وأسماء المتغيرات.\n"+m}},s,"go");
+  btn("مسح المخرجات",()=>out.textContent="",s);
+  btn("إعادة ضبط",()=>{t.value=HELLO;t.oninput()},s);
+  btn("نسخ الكود",()=>{t.select();try{navigator.clipboard.writeText(t.value)}catch(e){}},s);
+  el("p","ملاحظة: هذا مفسر محدود، وليس مترجم C كاملاً. لا يدعم struct ولا الملفات.",s);
+}
+function awards(){
+  app.textContent="";el("h1","إنجازاتي");const s=el("section"),c=Object.keys(D.ok).length;
+  el("p",`المستوى ${1+Math.floor(D.xp/100)}، ${D.xp} XP`,s);const p=el("progress",null,s);p.max=100;p.value=D.xp%100;p.style.width="100%";
+  el("p",`باقي ${100-D.xp%100} XP للمستوى التالي. أكملت ${c} من ${LES.length} درساً.`,s);
+  [["🚀 البداية",c>0],["🔀 سيد الشروط",D.ok[3]],["🔁 محترف الحلقات",D.ok[4]],["🗄️ مستكشف المصفوفات",D.ok[5]],["🛠️ مهندس الدوال",D.ok[8]]].forEach(([n,got])=>el("p",(got?"✅ ":"🔒 ")+n,s));
+}
+// دروس إضافية وتصميم العوالم
+const add=(t,sc_,ex=[])=>LES.push([t,sc_,ex])-1;
+const body=(c)=>H+c+T;
+const B1=add("العمليات البتية Bitwise",[sc("البتات",'int a = 6;  // 110\nint b = 3;  // 011\nint c = a & b;\nint d = a | b;\nint e = a << 1;',[0,{a:"110"},"","الحاسوب يخزن 6 بالبتات 110.","💡"],[1,{a:"110",b:"011"},"","و 3 هي 011.","💡"],[2,{c:"010 = 2"},"","& يعطي 1 إن كان البتان 1.","🔗"],[3,{d:"111 = 7"},"","| يعطي 1 إن كان أحدهما 1.","➕"],[4,{e:"1100 = 12"},"","<< إزاحة لليسار، أي ضرب في 2.","⬅️"])],X("اقرأ n واطبع n مضروباً في 8 بالإزاحة.",[["3","24"],["10","80"]],"<<",rd+'printf("%d", n << 3);'));
+const P1=add("المؤشرات Pointers",[sc("العنوان والمؤشر",'int x = 10;\nint *p = &x;\nprintf("%d", *p);\n*p = 25;',[0,{"x @100":10},"","كل متغير يسكن في عنوان بالذاكرة، ولنفترض 100.","🏠"],[1,{"x @100":10,p:"100 →"},"","p مؤشر: قيمته عنوان x.","📍"],[2,{"x @100":10,p:"100 →"},"10","*p تعني: اذهب إلى العنوان واقرأ.","👀"],[3,{"x @100":25,p:"100 →"},"10","وبالكتابة عبر *p يتغير x نفسه.","✏️"])],X("اقرأ n ثم ضاعفه عبر مؤشر واطبعه.",[["4","8"],["15","30"]],"*p",rd+'int *p = &n;\n    *p = *p * 2;\n    printf("%d", n);'));
+const M1=add("الذاكرة الديناميكية malloc",[sc("malloc و free",'int n = 3;\nint *t = malloc(n * sizeof(int));\nif (t == NULL) return 1;\nt[0] = 5;\nfree(t);',[0,{n:3},"","الحجم يُعرف وقت التشغيل.","❓"],[1,{t:"[?][?][?]"},"","malloc تحجز مكاناً. تحتاج stdlib.h.","🏗️"],[2,{t:"[?][?][?]"},"","افحص دائماً: قد يفشل الحجز.","🛡️"],[3,{t:"[5][?][?]"},"","تستعمله كمصفوفة. realloc تغير حجمه، و calloc تصفره.","📦"],[4,{},"","free تعيد الذاكرة. نسيانها يسمى memory leak.","♻️"])]);
+const F1=add("الملفات Files",[sc("fopen و fclose",'FILE *f = fopen("notes.txt", "w");\nif (f == NULL) return 1;\nfprintf(f, "%d", 15);\nfclose(f);',[0,{file:"notes.txt"},"",'"w" للكتابة، "r" للقراءة، "a" للإضافة.',"📂"],[1,{file:"مفتوح"},"","تأكد أن الملف فُتح.","🛡️"],[2,{file:"15"},"","fprintf تكتب في الملف، و fscanf تقرأ منه.","✏️"],[3,{file:"محفوظ ✔"},"","fclose تحفظ وتغلق.","🔒"])]);
+const U1=add("enum و union و typedef",[sc("أنواعك الخاصة",'enum Day { SUN, MON, TUE };\nunion Value { int i; float f; };\ntypedef unsigned int uint;',[0,{SUN:0,MON:1,TUE:2},"","enum أسماء لأعداد متتالية.","🏷️"],[1,{"i / f":"مكان واحد"},"","union أعضاؤها يتشاركون نفس الذاكرة.","🤝"],[2,{},"","typedef تعطي نوعاً اسماً أقصر.","✂️"])]);
+const S1=add("البحث والترتيب",[sc("Bubble Sort",'for (i = 0; i < 2; i++)\n  for (j = 0; j < 2 - i; j++)\n    if (t[j] > t[j+1])\n      { x = t[j]; t[j] = t[j+1]; t[j+1] = x; }',[2,{"t[0]":9,"t[1]":4,"t[2]":1},"","نقارن كل جارين.","⚖️"],[3,{"t[0]":4,"t[1]":9,"t[2]":1},"","9 أكبر من 4، فنبدلهما.","🔄"],[3,{"t[0]":4,"t[1]":1,"t[2]":9},"","الأكبر وصل إلى الآخر.","🫧"],[3,{"t[0]":1,"t[1]":4,"t[2]":9},"","وفي المرور الثاني يكتمل الترتيب.","✅"])],X("اقرأ 4 أعداد واطبعها مرتبة تصاعدياً مفصولة بفراغ.",[["4 1 3 2","1 2 3 4"],["9 9 0 5","0 5 9 9"]],"for",'int t[4];\n    for (int i = 0; i < 4; i++) scanf("%d", &t[i]);\n    for (int i = 0; i < 3; i++)\n        for (int j = 0; j < 3 - i; j++)\n            if (t[j] > t[j+1]) {\n                int x = t[j];\n                t[j] = t[j+1];\n                t[j+1] = x;\n            }\n    for (int i = 0; i < 4; i++) printf("%d ", t[i]);'));
+const TIPS=["ابدأ دائماً بتحديد المعطيات والمطلوب.","انتبه: ; في آخر التعليمة، و & في scanf.","7/2 يعطي 3. اكتب 7.0/2 لتحصل على 3.5.","لا تضع ; بعد if (…). واستعمل == للمقارنة.","تأكد أن شرط الحلقة سيصبح خطأ يوماً.","آخر فهرس هو الحجم ناقص 1.","احجز خانة إضافية للرمز \\0.","struct تنتهي بـ ; بعد القوس.","صرّح بالدالة قبل استعمالها.","أرسل &x إن أردت تغيير x.","كل recursion تحتاج حالة توقف."];
+const WORLDS=[["🚪 بوابة البرمجة",[0,1]],["⚙️ عالم العمليات",[2,B1]],["🔀 بوابة القرارات",[3]],["🌲 غابة التكرار",[4]],["🏰 مملكة المصفوفات",[5,6]],["🛠️ ورشة الدوال",[8,9,10]],["🧠 أعماق الذاكرة",[P1,M1]],["🗄️ البيانات والملفات",[7,U1,F1]],["🏆 تحدي المحترفين",[S1]]];
+BOT=`<svg viewBox="0 0 90 96" aria-hidden="true"><path d="M45 6v12" stroke="#14b8a6" stroke-width="3"/><circle class="lamp" cx="45" cy="6" r="5" fill="#fbbf24"/><g class="arm"><rect x="3" y="58" width="12" height="26" rx="6" fill="#14b8a6"/></g><g class="arm r"><rect x="75" y="58" width="12" height="26" rx="6" fill="#14b8a6"/></g><rect x="13" y="17" width="64" height="46" rx="20" fill="#e2e8f0"/><rect x="20" y="24" width="50" height="32" rx="13" fill="#0f172a"/><circle class="eye" cx="34" cy="37" r="5" fill="#5eead4"/><circle class="eye" cx="56" cy="37" r="5" fill="#5eead4"/><path class="mouth" d="M36 47q9 8 18 0" stroke="#5eead4" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="22" y="66" width="46" height="28" rx="12" fill="#0d9488"/><text x="45" y="85" text-anchor="middle" fill="#fff" font-size="13" font-family="monospace">{ }</text></svg>`;
+home=function(){
+  clearInterval(timer);app.textContent="";const n=Object.keys(D.ok).length;
+  const h=el("section");h.className="hero";const order=WORLDS.flatMap(x=>x[1]),next=order.find(u=>!D.ok[u])??-1,open_=u=>D.ok[u]||order.indexOf(u)===0||D.ok[order[order.indexOf(u)-1]];
+  guide(h,next<0?"أنهيت كل العوالم. رائع!":"مغامرتك تنتظرك! محطتك التالية: "+LES[next][0]);
+  el("p",`⭐ ${D.xp} XP ، ${n} / ${LES.length} محطة`,h);const p=el("progress",null,h);p.max=LES.length;p.value=n;
+  if(next>=0)btn("▶ تابع المغامرة",()=>lesson(0,next),h,"go");
+  WORLDS.forEach(([name,list],w)=>{const s=el("div");s.className="world w"+w%3;el("h3",name,s);const c=list.filter(u=>D.ok[u]).length;el("p",c===list.length?"🏆 ربحت كأس هذا العالم":`التقدم ${Math.round(100*c/list.length)}% ، 🎁 الكأس عند الإكمال`,s);
+    list.forEach((u,i)=>{const r=el("div",null,s);r.className="stop p"+i%3;setTimeout(()=>{if(!open_(u)){b.disabled=true;b.textContent="🔒"}});const b=btn(D.ok[u]?"✓":String(i+1),()=>lesson(0,u),r,D.ok[u]?"node ok":"node");b.setAttribute("aria-label",LES[u][0]);el("small",LES[u][0],r)})});
+};
+const baseLesson=lesson;
+lesson=(k,u)=>{baseLesson(k,u);if(k===LES[u][1].length-1&&TIPS[u]){const s=el("section");el("h3","💡 لا تنس",s);el("p",TIPS[u],s)}};
+new MutationObserver(()=>{const g=app.querySelector(".guide svg"),r=[...app.querySelectorAll("section pre")].pop();if(!g||!r||!app.querySelector("textarea"))return;
+  const mood=!r.textContent?"":r.textContent.startsWith("✅")?"party":"think";if(g.dataset.m!==mood){g.dataset.m=mood;g.setAttribute("class",mood)}}).observe(app,{childList:true,subtree:true,characterData:true});
+const rd1='int n;\n    scanf("%d", &n);\n    ';
+const TESTS=[["اقرأ عددين واطبع مجموعهما ثم جداءهما بينهما فراغ.",[["3 4","7 12"],["5 5","10 25"]],"scanf",'int a, b;\n    scanf("%d %d", &a, &b);\n    printf("%d %d", a + b, a * b);'],
+["اقرأ n واطبع مجموع الأعداد الزوجية من 1 إلى n.",[["6","12"],["11","30"]],"for",rd1+'int s = 0;\n    for (int i = 2; i <= n; i += 2) s += i;\n    printf("%d", s);'],
+["اقرأ 5 أعداد واطبع كم عدداً أكبر من معدلها.",[["1 2 3 4 5","2"],["10 1 1 1 1","1"]],"[",'int t[5], s = 0, c = 0;\n    for (int i = 0; i < 5; i++) { scanf("%d", &t[i]); s += t[i]; }\n    for (int i = 0; i < 5; i++) if (t[i] * 5 > s) c++;\n    printf("%d", c);'],
+["اقرأ n (أكبر من 1) واطبع yes إن كان أولياً وإلا no.",[["7","yes"],["9","no"],["2","yes"]],"%",rd1+'int p = 1;\n    for (int i = 2; i < n; i++) if (n % i == 0) p = 0;\n    if (p) printf("yes"); else printf("no");']];
+const PROJ=[["🧮 آلة حاسبة","اقرأ a و b ثم op: 1 للجمع، 2 للطرح، 3 للضرب. اطبع النتيجة.",[["6 3 1","9"],["6 3 2","3"],["6 3 3","18"]],"if",'int a, b, op;\n    scanf("%d %d %d", &a, &b, &op);\n    if (op == 1) printf("%d", a + b);\n    else if (op == 2) printf("%d", a - b);\n    else printf("%d", a * b);'],
+["🎓 معدل الطالب","اقرأ عدد العلامات n ثم العلامات. اطبع المعدل برقمين، ثم فراغاً، ثم pass إن كان 10 أو أكثر وإلا fail.",[["3 10 12 14","12.00 pass"],["2 5 8","6.50 fail"]],"for",rd1+'float x, s = 0;\n    for (int i = 0; i < n; i++) { scanf("%f", &x); s += x; }\n    float m = s / n;\n    printf("%.2f ", m);\n    if (m >= 10) printf("pass"); else printf("fail");'],
+["🎯 تخمين الرقم","الرقم السري 42. اقرأ التخمينات واحداً واحداً، واطبع لكل منها high أو low أو correct في سطر، وتوقف عند الصحيح.",[["50 30 42","high\nlow\ncorrect"],["42","correct"]],"while",'int g = 0;\n    while (g != 42) {\n        scanf("%d", &g);\n        if (g > 42) printf("high\\n");\n        else if (g < 42) printf("low\\n");\n        else printf("correct");\n    }']];
+// اختبارات العوالم، المشاريع، تلوين الكود
+D.ok2=D.ok2||{};
+function challenge(title,[task,tests,need,sol],key,reward){
+  clearInterval(timer);app.textContent="";scrollTo(0,0);btn("الخريطة",()=>home());el("h2",title);const s=el("section");guide(s,task);
+  const t=el("textarea",null,s);t.rows=14;t.value=D.code[key]||H+T;t.oninput=()=>{D.code[key]=t.value;save()};editor(t);const res=el("pre",null,s);res.dir="auto";
+  btn("▶ شغّل وتحقق",()=>{let bad="";try{for(const[input,want]of tests){let o="";JSCPP.run(fix(t.value),input,{stdio:{write:x=>o+=x},maxTimeout:2000});
+      if(o.trim()!==want){bad=`المدخل: ${input}\nالمتوقع: ${want}\nما طبعه برنامجك: ${o||"(لا شيء)"}`;break}}
+      if(!bad&&!t.value.includes(need))bad="استعمل "+need+" في الحل."}catch(e){bad="المترجم لم يفهم الكود.\n"+(e.message||e)}
+    if(bad){res.textContent=bad;return coach(s,need,H+sol+T,bad)}
+    s.querySelector(".coach")?.remove();if(!D.ok2[key]){D.ok2[key]=1;D.xp+=reward;save()}res.textContent=`✅ 🎉 ممتاز! نجحت في كل الاختبارات (+${reward} XP).`},s,"go")}
+const BOSS={1:0,3:1,4:2,5:3},home0=home;
+home=()=>{home0();app.querySelectorAll(".world").forEach((s,w)=>{if(!(w in BOSS))return;const k="t"+w,ready=WORLDS[w][1].every(u=>D.ok[u]);
+    btn(D.ok2[k]?"🏆 فزت باختبار العالم":ready?"⚔️ اختبار نهاية العالم (+100 XP)":"🔒 اختبار نهاية العالم",()=>challenge("اختبار: "+WORLDS[w][0],TESTS[BOSS[w]],k,100),s).disabled=!ready});
+  const p=el("section");el("h3","🛠️ مشاريع تطبيقية",p);PROJ.forEach(([name,...ex],i)=>btn((D.ok2["j"+i]?"✅ ":"")+name,()=>challenge(name,ex,"j"+i,150),p,"les"))};
+const paint=c=>c.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/(\/\/.*)|("[^"\n]*"?|'[^'\n]*'?)|\b(int|float|char|void|if|else|for|while|do|return|switch|case|break|struct)\b|\b(\d+)\b/g,(m,co,st,kw)=>co?`<i>${m}</i>`:st?`<u>${m}</u>`:kw?`<b>${m}</b>`:`<s>${m}</s>`)+"\n";
+const editor0=editor;
+editor=t=>{editor0(t);const wrap=document.createElement("div"),hl=document.createElement("pre");wrap.className="wrap";t.before(wrap);wrap.append(hl,t);t.wrap="off";
+  const sync=()=>{hl.innerHTML=paint(t.value);hl.scrollLeft=t.scrollLeft;hl.scrollTop=t.scrollTop};t.addEventListener("input",sync);t.addEventListener("scroll",sync);
+  t.closest("section").addEventListener("click",()=>setTimeout(sync));setTimeout(sync)};
+home();
+</script></body></html>
